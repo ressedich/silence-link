@@ -3,113 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Скачать «Сквозь»</title>
+<title>Скачать «Silence»</title>
 <meta name="description" content="Музыкальный плеер для SoundCloud и Яндекс Музыки. Windows, Mac, Android, iPhone.">
-<meta property="og:title" content="Скачать «Сквозь»">
+<meta property="og:title" content="Скачать «Silence»">
 <meta property="og:description" content="Музыкальный плеер для SoundCloud и Яндекс Музыки. Windows, Mac, Android, iPhone.">
-<meta name="theme-color" content="#141416">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23304a60'/%3E%3Cpath d='M16 28V42M27 18V46M38 24V42' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M49 30V40' stroke='%23e8c4a6' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14.3' fill='%23000000'/%3E%3Crect x='.5' y='.5' width='63' height='63' rx='13.8' fill='none' stroke='%23fff' stroke-opacity='.14'/%3E%3Ccircle cx='18' cy='32' r='5' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%23fff' fill-opacity='0.25'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#141416;--text:#f1ede6;--muted:#9a958e;--dim:#6c6862;--line:#2a2a2f;--warm:#e8c4a6}
+  /* те же цвета, что в приложении: тёмная тема, один акцент */
+  :root{--bg:#000;--bg2:#000;--card:#141414;--card-h:#1c1c1c;--line:#1f1f1f;--line2:#2a2a2a;--text:#f5f5f5;--muted:#8f8f8f;--dim:#5c5c5c;--acc:#ff3d6e;--acc2:#ff7a45;--grad:linear-gradient(90deg,var(--acc),var(--acc2))}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:760px;margin:0 auto;padding:28px 24px calc(56px + env(safe-area-inset-bottom))}
-  header{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-  header svg{width:26px;height:26px;flex:none}
-  header .ver{margin-left:auto;font-variant-numeric:tabular-nums}
-  h1{margin:72px 0 0;font-size:clamp(56px,13vw,112px);line-height:.92;font-weight:800;letter-spacing:-.045em}
-  .lead{margin:22px 0 0;max-width:34em;font-size:18px;color:var(--muted)}
-  .lead b{color:var(--text);font-weight:600}
-  .get{margin:40px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
-  .main{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:12px;background:var(--warm);color:#1a1612;font-weight:700;font-size:17px;text-decoration:none}
-  .main:hover{background:#efd0b6}
+  body{margin:0;background:var(--bg);color:var(--text);font:450 16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 24px calc(56px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;gap:10px;font-weight:700}
+  .top svg{width:28px;height:28px;flex:none}
+  .top .ver{margin-left:auto;font-size:13px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  /* первый экран: слева что это и кнопка, справа — само приложение */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;margin:64px 0 0}
+  .hero{position:relative;isolation:isolate}
+  .hero::after{content:"";position:absolute;right:4%;top:10%;width:46%;height:70%;z-index:-1;border-radius:50%;background:var(--grad);filter:blur(100px);opacity:.2;pointer-events:none}
+  .hero h1{margin:0;font-size:clamp(44px,6vw,64px);line-height:1;font-weight:800;letter-spacing:-.045em}
+  .hero .lead{margin:16px 0 0;max-width:28em;font-size:18px;color:var(--muted)}
+  .get{margin:30px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .main{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:16.5px;transition:background .2s,transform .15s}
+  .main{background:var(--text);color:#000}
+  .main:hover{background:var(--text);opacity:.88}
+  .main:active{transform:scale(.98)}
   .main svg{width:18px;height:18px}
-  .get small{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
-  h2{margin:72px 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-  td{padding:16px 0;border-top:1px solid var(--line);vertical-align:baseline}
-  tr:last-child td{border-bottom:1px solid var(--line)}
-  td:first-child{font-weight:600;width:24%}
-  td.what{color:var(--muted)}
-  td.size{color:var(--dim);text-align:right;padding-right:24px;white-space:nowrap}
-  td.go{text-align:right;white-space:nowrap;width:1%}
-  td.go a{font-weight:600;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:4px}
-  td.go a:hover{text-decoration-color:var(--text)}
-  tr.me td:first-child::after{content:"это устройство";margin-left:10px;font-weight:400;font-size:12px;color:var(--warm)}
+  .get small{color:var(--dim);font-size:13.5px;font-variant-numeric:tabular-nums}
+  .get .other{font-size:14px;font-weight:600;color:var(--muted)}
+  .get .other:hover{color:var(--text)}
+
+  /* макет приложения: вкладка «Поток» со звуковой дорожкой */
+  .app{border-radius:16px;background:var(--bg2);box-shadow:0 0 0 1px var(--line),0 24px 60px #000c;overflow:hidden;display:grid;grid-template-columns:118px 1fr;aspect-ratio:1.42}
+  .app-side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:5px}
+  .app-side .b{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;margin:0 0 10px 4px}
+  .app-side .b svg{width:16px;height:16px}
+  .app-side i{display:block;height:20px;border-radius:6px;background:var(--card);opacity:.55}
+  .app-side i.on{opacity:1;background:var(--text);opacity:.85}
+  .app-main{padding:18px 18px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .app-h{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+  .app-h b{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .app-tabs{display:flex;gap:10px;font-size:9.5px;font-weight:700;color:var(--dim)}
+  .app-tabs span.on{color:var(--text);box-shadow:0 2px 0 var(--text)}
+  .app-now{display:flex;align-items:center;gap:10px}
+  .app-cv{width:44px;height:44px;border-radius:7px;flex:none;background:#3b2a33}
+  .app-now .t{flex:1;min-width:0}
+  .app-now small{display:block;font-size:8.5px;font-weight:700;color:var(--muted)}
+  .app-now .t b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em}
+  .app-now .t span{font-size:9.5px;color:var(--muted)}
+  .app-pp{width:30px;height:30px;border-radius:50%;background:var(--text);flex:none;display:grid;place-items:center}
+  .app-pp svg{width:12px;height:12px}
+  .app-wave{display:flex;align-items:center;gap:1.5px;height:56px}
+  .app-wave i{flex:1;border-radius:2px;background:var(--line2)}
+  .app-wave i.p{background:var(--grad);background-size:var(--w,400px) 100%;filter:drop-shadow(0 0 4px #ff3d6e99)}
+  .app-next{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:2px}
+  .app-next div{display:flex;align-items:center;gap:7px;min-width:0}
+  .app-next i{width:22px;height:22px;border-radius:4px;flex:none}
+  .app-next em{display:block;height:6px;border-radius:3px;background:var(--card-h);flex:1}
+
+  /* что умеет — три коротких пункта */
+  .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:72px 0 0}
+  .feat{padding:20px;border-radius:18px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+  .feat svg{width:22px;height:22px;color:var(--acc)}
+  .feat b{display:block;margin:12px 0 4px;font-size:16px;font-weight:700}
+  .feat p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  h2{margin:72px 0 16px;font-size:22px;font-weight:750;letter-spacing:-.02em}
+  /* системы — карточками, своё устройство отмечено */
+  .oses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .os{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+  .os.me{box-shadow:0 0 0 1.5px var(--acc)}
+  .os b{font-size:17px;font-weight:700}
+  .os .what{font-size:13.5px;color:var(--muted)}
+  .os .tag{align-self:flex-start;margin-bottom:6px;font-size:11.5px;font-weight:700;color:var(--acc);display:none}
+  .os.me .tag{display:block}
+  .os .row{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .os .size{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .os .btn{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--card);font-size:13.5px;font-weight:650;transition:background .2s;white-space:nowrap}
+  .os .btn:hover{background:var(--card-h)}
+  .os .btn.off{color:var(--dim);pointer-events:none}
+
+  /* как поставить: раскрывающиеся пункты */
+  .how{border-radius:18px;background:var(--bg2);box-shadow:0 0 0 1px var(--line);padding:0 20px}
   details{border-top:1px solid var(--line)}
-  details:last-of-type{border-bottom:1px solid var(--line)}
-  summary{padding:15px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+  details:first-child{border-top:0}
+  summary{padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:650}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--dim);font-weight:400}
-  details[open] summary::after{content:"−"}
+  summary::after{content:"";width:9px;height:9px;margin-top:6px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s;flex:none}
+  details[open] summary::after{transform:rotate(-135deg);margin-top:10px}
   details ol{margin:0 0 18px;padding-left:22px;color:var(--muted)}
-  details li{margin:4px 0}
-  details li b{color:var(--text);font-weight:600}
-  .news{margin:0;padding-left:22px;color:var(--muted)}
-  .news li{margin:6px 0}
-  footer{margin-top:72px;color:var(--dim);font-size:14px}
-  .muted{color:var(--muted)}
+  details li{margin:5px 0}
+  details li b{color:var(--text);font-weight:650}
+  .news{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .news li{padding:14px 18px;border-radius:14px;background:var(--bg2);box-shadow:0 0 0 1px var(--line);color:var(--muted)}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:36px;margin-top:40px}
+    .oses{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .feats{grid-template-columns:1fr;gap:10px;margin-top:48px}
+  }
   @media (max-width:560px){
-    .wrap{padding:20px 18px calc(44px + env(safe-area-inset-bottom))}
-    h1{margin-top:52px}
-    .lead{font-size:16.5px}
-    .main{width:100%;justify-content:center}
-    td{padding:14px 0}
-    td:first-child{width:auto}
-    td.what{display:none}
-    td.size{padding-right:16px}
-    tr.me td:first-child::after{display:block;margin:2px 0 0}
+    .wrap{padding:16px 16px calc(44px + env(safe-area-inset-bottom))}
+    .hero .lead{font-size:16.5px}
+    .get{align-items:stretch}
+    .main{justify-content:center}
+    .get small,.get .other{text-align:center}
+    .app{grid-template-columns:1fr}
+    .app-side{display:none}
+    h2{margin-top:52px}
+    .oses{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#304a60"/><path d="M16 28V42M27 18V46M38 24V42" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M49 30V40" stroke="#e8c4a6" stroke-width="7" stroke-linecap="round"/></svg>
-    <span>Сквозь</span>
+  <header class="top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14.3" fill="#000000"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="18" cy="32" r="5" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#fff" fill-opacity="0.6"/><circle cx="46" cy="32" r="5" fill="#fff" fill-opacity="0.25"/></svg>
+    <span>Silence</span>
     <span class="ver" id="ver"></span>
   </header>
 
-  <h1>Сквозь</h1>
-  <p class="lead">Музыкальный плеер для <b>SoundCloud</b> и <b>Яндекс Музыки</b>. Поток подбирает музыку по тому, что ты дослушиваешь и пропускаешь. Друзья присылают треки и переписываются прямо в приложении. Лайки можно скачать и слушать без интернета.</p>
+  <section class="hero">
+    <div>
+      <h1>Silence</h1>
+      <p class="lead">Музыкальный плеер для SoundCloud и Яндекс Музыки. Поток подбирает треки под тебя, друзья присылают свои, а лайки можно скачать и слушать без интернета.</p>
+      <div class="get">
+        <a class="main" id="mainBtn" href="#all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span id="mainTxt">Выбрать версию</span></a>
+        <small id="mainSub"></small>
+        <a class="other" href="#all">Другие системы</a>
+      </div>
+    </div>
+    <div class="app" aria-hidden="true">
+      <div class="app-side">
+        <div class="b"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14.3" fill="#000000"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="18" cy="32" r="5" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#fff" fill-opacity="0.6"/><circle cx="46" cy="32" r="5" fill="#fff" fill-opacity="0.25"/></svg>Silence</div>
+        <i></i><i class="on"></i><i></i><i></i><i></i>
+      </div>
+      <div class="app-main">
+        <div class="app-h"><b>Поток</b><div class="app-tabs"><span class="on">Мой Поток</span><span>Новое</span><span>Открытия</span></div></div>
+        <div class="app-now"><span class="app-cv"></span><div class="t"><small>Сейчас в Потоке</small><b>Название трека</b><span>Исполнитель</span></div>
+          <span class="app-pp"><svg viewBox="0 0 24 24" fill="#111"><rect x="6" y="4.5" width="4.2" height="15" rx="1.3"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.3"/></svg></span></div>
+        <div class="app-wave" id="wave"></div>
+        <div class="app-next">
+          <div><i style="background:#2c3b45"></i><em></em></div><div><i style="background:#45392a"></i><em></em></div>
+          <div><i style="background:#2f4535"></i><em></em></div><div><i style="background:#3d2f45"></i><em></em></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="get" id="get">
-    <a class="main" id="mainBtn" href="#all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span id="mainTxt">Выбрать версию</span></a>
-    <small id="mainSub"></small>
+  <section class="feats">
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-7 4 14 3-9 2 4h5"/></svg>
+      <b>Поток</b><p>Бесконечная подборка: учится на том, что ты дослушиваешь, пропускаешь и лайкаешь.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>
+      <b>Друзья</b><p>Присылайте друг другу треки и переписывайтесь прямо в приложении.</p></div>
+    <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      <b>Без интернета</b><p>Скачай любимые треки и слушай в дороге, в метро и в самолёте.</p></div>
+  </section>
+
+  <h2 id="all">Скачать</h2>
+  <div class="oses" id="rows">
+    <div class="os" data-os="windows"><span class="tag">Это устройство</span><b>Windows</b><span class="what">10 и 11</span><div class="row"><span class="size" data-size></span><a class="btn" data-get>Скачать</a></div></div>
+    <div class="os" data-os="android"><span class="tag">Это устройство</span><b>Android</b><span class="what">8.0 и новее, файл APK</span><div class="row"><span class="size" data-size></span><a class="btn" data-get>Скачать</a></div></div>
+    <div class="os" data-os="mac"><span class="tag">Это устройство</span><b>Mac</b><span class="what">Apple Silicon — M1 и новее</span><div class="row"><span class="size" data-size></span><a class="btn" data-get>Скачать</a></div></div>
+    <div class="os" data-os="ios"><span class="tag">Это устройство</span><b>iPhone</b><span class="what">ставится с компьютера</span><div class="row"><span class="size"></span><a class="btn" href="#ios" data-open="ios">Как поставить</a></div></div>
   </div>
 
-  <h2 id="all">Все версии</h2>
-  <table>
-    <tbody id="rows">
-      <tr data-os="windows"><td>Windows</td><td class="what">10 и 11</td><td class="size" data-size></td><td class="go"><a data-get>Скачать</a></td></tr>
-      <tr data-os="android"><td>Android</td><td class="what">8.0 и новее, файл APK</td><td class="size" data-size></td><td class="go"><a data-get>Скачать</a></td></tr>
-      <tr data-os="mac"><td>Mac</td><td class="what">Apple Silicon — M1 и новее</td><td class="size" data-size></td><td class="go"><a data-get>Скачать</a></td></tr>
-      <tr data-os="ios"><td>iPhone</td><td class="what">ставится с компьютера</td><td class="size"></td><td class="go"><a href="#ios" data-open="ios">Как поставить</a></td></tr>
-    </tbody>
-  </table>
-
   <h2>Как поставить</h2>
-  <details id="d-windows"><summary>Windows</summary><ol>
-    <li>Скачай <b>Skvoz.exe</b> и запусти.</li>
-    <li>Если Windows покажет синее окно «Система Windows защитила ваш компьютер» — нажми <b>Подробнее</b>, потом <b>Выполнить в любом случае</b>. Так бывает со всеми программами без платной подписи.</li>
-    <li>Войди или зарегистрируйся — лайки и плейлисты хранятся в облаке.</li>
-  </ol></details>
-  <details id="d-android"><summary>Android</summary><ol>
-    <li>Скачай <b>Skvoz.apk</b> и открой его из уведомления или папки «Загрузки».</li>
-    <li>Телефон спросит разрешение устанавливать приложения из браузера — разреши.</li>
-    <li>Если Play Защита предупредит о неизвестном приложении — <b>Всё равно установить</b>.</li>
-  </ol></details>
-  <details id="d-mac"><summary>Mac</summary><ol>
-    <li>Скачай архив и перетащи <b>Сквозь</b> в «Программы».</li>
-    <li>Первый раз открой через правый клик → <b>Открыть</b> → <b>Открыть</b>. Дальше — как обычно.</li>
-  </ol></details>
-  <details id="ios"><summary>iPhone</summary><ol>
-    <li>Приложения нет в App Store — его ставят с компьютера через бесплатную программу <b>Sideloadly</b> (Windows или Mac) и свой Apple ID.</li>
-    <li>Файл <b>Skvoz.ipa</b> пришлёт тот, кто дал тебе эту ссылку, — он же поможет поставить.</li>
-    <li>Раз в 7 дней Sideloadly продлевает приложение сам, если компьютер включён и телефон в той же сети.</li>
-  </ol></details>
+  <div class="how">
+    <details id="d-windows"><summary>Windows</summary><ol>
+      <li>Скачай <b>Silence.exe</b> и запусти.</li>
+      <li>Если Windows покажет синее окно «Система Windows защитила ваш компьютер» — нажми <b>Подробнее</b>, потом <b>Выполнить в любом случае</b>. Так бывает со всеми программами без платной подписи.</li>
+      <li>Войди или зарегистрируйся — лайки и плейлисты хранятся в облаке.</li>
+    </ol></details>
+    <details id="d-android"><summary>Android</summary><ol>
+      <li>Скачай <b>Silence.apk</b> и открой его из уведомления или папки «Загрузки».</li>
+      <li>Телефон спросит разрешение устанавливать приложения из браузера — разреши.</li>
+      <li>Если Play Защита предупредит о неизвестном приложении — <b>Всё равно установить</b>.</li>
+    </ol></details>
+    <details id="d-mac"><summary>Mac</summary><ol>
+      <li>Скачай архив и перетащи <b>Silence</b> в «Программы».</li>
+      <li>Первый раз открой через правый клик → <b>Открыть</b> → <b>Открыть</b>. Дальше — как обычно.</li>
+    </ol></details>
+    <details id="ios"><summary>iPhone</summary><ol>
+      <li>Приложения нет в App Store — его ставят с компьютера через бесплатную программу <b>Sideloadly</b> (Windows или Mac) и свой Apple ID.</li>
+      <li>Файл <b>Silence.ipa</b> пришлёт тот, кто дал тебе эту ссылку, — он же поможет поставить.</li>
+      <li>Раз в 7 дней Sideloadly продлевает приложение сам, если компьютер включён и телефон в той же сети.</li>
+    </ol></details>
+  </div>
 
   <h2 id="newsH" hidden>Что нового</h2>
   <ul class="news" id="news"></ul>
@@ -125,8 +212,14 @@
   const mb = n => (n / 1e6 >= 10 ? Math.round(n / 1e6) : (n / 1e6).toFixed(1).replace('.', ',')) + ' МБ';
   const $ = s => document.querySelector(s);
 
+  // звуковая дорожка в макете: ровный ритм, без случайного шума
+  $('#wave').innerHTML = Array.from({ length: 64 }, (_, i) => {
+    const v = .28 + .5 * Math.abs(Math.sin(i * .37)) * (.6 + .4 * Math.abs(Math.cos(i * .11))) + .12 * Math.abs(Math.sin(i * 1.7));
+    return `<i class="${i < 26 ? 'p' : ''}" style="height:${Math.round(Math.min(1, v) * 100)}%"></i>`;
+  }).join('');
+
   if (os) {
-    document.querySelector(`tr[data-os="${os}"]`)?.classList.add('me');
+    document.querySelector(`.os[data-os="${os}"]`)?.classList.add('me');
     const d = document.getElementById(os === 'ios' ? 'ios' : 'd-' + os); if (d) d.open = true;
   }
   if (os === 'ios') { $('#mainTxt').textContent = 'Как поставить на iPhone'; $('#mainBtn').href = '#ios'; }
@@ -135,12 +228,12 @@
   fetch(STORAGE + 'manifest.json?t=' + Date.now()).then(r => r.json()).then(m => {
     const when = m.date ? new Date(m.date * 1000).toLocaleDateString('ru', { day: 'numeric', month: 'long' }) : '';
     $('#ver').textContent = 'версия ' + (m.name || m.version) + (when ? ' · ' + when : '');
-    for (const tr of document.querySelectorAll('#rows tr')) {
-      const it = m[tr.dataset.os], a = tr.querySelector('[data-get]');
+    for (const card of document.querySelectorAll('#rows .os')) {
+      const it = m[card.dataset.os], a = card.querySelector('[data-get]');
       if (!a) continue;
-      if (!it || !it.path) { a.removeAttribute('href'); a.textContent = 'скоро'; a.style.textDecoration = 'none'; continue; }
+      if (!it || !it.path) { a.removeAttribute('href'); a.textContent = 'Скоро'; a.classList.add('off'); continue; }
       a.href = STORAGE + it.path;
-      tr.querySelector('[data-size]').textContent = it.size ? mb(it.size) : '';
+      card.querySelector('[data-size]').textContent = it.size ? mb(it.size) : '';
     }
     const it = os && os !== 'ios' ? m[os] : null;
     if (it && it.path) {
